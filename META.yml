@@ -1,6 +1,6 @@
 --- #YAML:1.0
 name:                Filesys-SmbClient
-version:             3.2
+version:             3.3
 abstract:            Filesys::SmbClient - Interface for access Samba filesystem with libsmclient.so
 license:             ~
 author:              

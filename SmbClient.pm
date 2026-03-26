@@ -5,7 +5,9 @@ package Filesys::SmbClient;
 # Copyright 2000-2012 A.Barbet alian@cpan.org.  All rights reserved.
 
 # $Log: SmbClient.pm,v $
-# Revision 3.2  2012/12/04 14:49:32  alian
+# Revision 3.3  2026/03/26 10:41:36  pawelkrol
+#
+# release 3.3: implements connection timeout with smbc_getTimeout/smbc_setTimeout
 #
 # release 3.2: implements connection close with smbc_free_context (acca@cpan.org)
 #
@@ -56,7 +58,7 @@ my $DEBUG = 0;
 	     SMBC_LINK _write _open _close _read _lseek 
 	     SMB_CTX_FLAG_USE_KERBEROS SMB_CTX_FLAG_FALLBACK_AFTER_KERBEROS
              SMBCCTX_FLAG_NO_AUTO_ANONYMOUS_LOGON);
-$VERSION = ('$Revision: 3.2 $ ' =~ /(\d+\.\d+)/)[0];
+$VERSION = ('$Revision: 3.3 $ ' =~ /(\d+\.\d+)/)[0];
 
 bootstrap Filesys::SmbClient $VERSION;
 
@@ -65,8 +67,10 @@ my %commandes =
    "close"            => \&_close,
    "closedir"         => \&_closedir,
    "fstat"            => \&_fstat,
+   "get_timeout"      => \&_get_timeout,
    "opendir"          => \&_opendir,
    "print_file"       => \&_print_file,
+   "set_timeout"      => \&_set_timeout,
    "stat"             => \&_stat,
    "rename"           => \&_rename,
    "rmdir"            => \&_rmdir,
@@ -448,7 +452,7 @@ When a path is used, his scheme is :
 
 =head1 VERSION
 
-$Revision: 3.2 $
+$Revision: 3.3 $
 
 =head1 FONCTIONS
 
