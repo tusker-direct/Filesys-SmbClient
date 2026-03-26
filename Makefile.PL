@@ -96,20 +96,27 @@ sub try_to_find {
 }
 
 sub find_path {
-  my $ext = ($_[0]=~m!\.h$! ? "include" : ( $ENV{HOSTTYPE}=~m!x86_64! ? "lib64" : "lib"));
+  my (@exts) = ($_[0]=~m!\.h$! ? ("include") : ( $ENV{HOSTTYPE}=~m!x86_64! ? ("lib64") : ("lib", "lib/x86_64-linux-gnu")));
   my $defaultsDir = { "/usr" => 1,
 		      "/usr/local" => 1,
 		      "/usr/local/samba" => 1,
-		      "/usr/local/samba3" => 1 };
+		      "/usr/local/samba3" => 1,
+		      "/usr/include/samba-4.0" => 1 };
   my @pa = split(/:/, $ENV{PATH});
   my @path;
-  foreach (@pa) {
+  foreach $dir (@pa) {
     s/bin//;
     s!//!/!g;
     s!/$!!g;
-    push(@path, $_."/$ext") if !$defaultsDir->{$_};
+    for my $ext (@exts) {
+      push(@path, $dir."/$ext") if !$defaultsDir->{$dir};
+    }
   }
-  foreach (keys %$defaultsDir) { push(@path, $_."/$ext"); }
+  foreach $dir (keys %$defaultsDir) {
+    for my $ext (@exts) {
+      push(@path, $dir . ($dir !~ m!/include/! ? "/$ext" : ""));
+    }
+  }
   print "I search in: ",(join "\n", @path),"\n";
   return @path;
 }

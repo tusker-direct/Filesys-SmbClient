@@ -164,6 +164,24 @@ OUTPUT:
 
 
 
+void
+_set_timeout(context, timeout)
+  SMBCCTX *context
+  int timeout
+CODE:
+  smbc_setTimeout(context, timeout);
+
+
+
+int
+_get_timeout(context)
+  SMBCCTX *context
+CODE:
+  RETVAL = smbc_getTimeout(context);
+OUTPUT:
+  RETVAL
+
+
 
 int
 _closedir(context, fd)

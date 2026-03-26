@@ -1,5 +1,8 @@
 Revision history for Perl extension Filesys::SmbClient.
 
+3.3  2026/03/26 pawelkrol
+ - Implements connection timeout with smbc_getTimeout/smbc_setTimeout
+
 3.2  2012/12/04 acca@cpan.org
  - Implements connection close with smbc_free_context
 
