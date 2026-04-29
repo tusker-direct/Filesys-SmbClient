@@ -766,7 +766,7 @@ Example:
 
 =item read FILEHANDLE, LENGTH
 
-Read $count bytes of data on file descriptor $fd. It lenght is not set,
+Read $count bytes of data on file descriptor $fd. It length is not set,
 4096 bytes will be read.
 
 Return buffer read on success, undef at end of file,
@@ -796,7 +796,7 @@ FILEHANDLE must be open with open of this module.
 Sets FILEHANDLE's position, just like the "fseek"
 call of "stdio".  FILEHANDLE may be an expression
 whose value gives the name of the filehandle.  The
-values for WHENCE is always SEEK_SET beacause others
+values for WHENCE is always SEEK_SET because others
 didn't work on libsmbclient.so
 
 FILEHANDLE must be open with open of this module.
@@ -806,14 +806,12 @@ FILEHANDLE must be open with open of this module.
 Close file FILEHANDLE. Return 0 on success, else -1 is return and
 errno and $! is set.
 
-=back
-
 =item shutdown flag
 
 A wrapper around `libsmbclient's `smbc_free_context'.
 
 Close open files, release Samba connection, delete context,
-aquired during open_* calls.
+acquired during open_* calls.
 
 Example:
 
@@ -823,6 +821,8 @@ Example:
 NOTE:
     shutdown(1) may cause complaints about talloc memory
     leaks, if there are currently no open files.
+
+=back
 
 =head2 Print method
 

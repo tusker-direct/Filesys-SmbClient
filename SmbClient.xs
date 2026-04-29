@@ -472,11 +472,7 @@ CODE:
  * Close file desriptor fd
  *
  */
-#ifdef HAVE_CLOSEFN
   RETVAL=context->close_fn(context, fd);
-#else
-  RETVAL=context->close(context, fd);
-#endif
 OUTPUT:
   RETVAL
 
